@@ -25,8 +25,6 @@ Story: **As a physician, I would like all the applications I am using to *automa
 
 After the core issue of safety, the second core problem of context synchronization is efficiency.  Achieving "few clicks" is really about lessening cognitive load, mindshare, and defocused thinking.  Looking for buttons on a screen distracts from the provider's core problem, which is understanding the patient's condition, deciding on treatment, caring, and communicating with the patient.*
 
-
-
 User Context, Single Sign-On, Authorization
 -------------------------------------------
 
@@ -51,7 +49,6 @@ Many systems share context in addition to a given patient. For example, some int
 	* An image processing AI has information about an imaging study
 	* A radiologist loads the imaging study in PACS
 	* The accession number for the imaging study is put into context
-	* The 
 
 3+ System/Actor Synchronization
 -------------------------------
