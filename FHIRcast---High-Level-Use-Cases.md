@@ -7,9 +7,6 @@ This document is a high level description of the problems FHIRcast may solve.
 
 ### Use
 Authorship is shared, but etiquette for large changes may include inline commenting/questions.  Suggested format:
-* '<'initials><date>: <comment text>
- * <initials><date>: <comment response 1>
-
 ex: 
 * 9/29 @jeremy: @isaac is this a good way to manage discussions?
  * 9/29: @jeremy: @isaac to clarify, we want to get a conversation going, if we can.
