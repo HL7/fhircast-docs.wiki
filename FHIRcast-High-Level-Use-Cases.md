@@ -4,17 +4,9 @@ Fhircast Use cases
 ### Intent
 This document is a description of the use cases FHIRcast should solve.
 
-
-### Use
-Authorship is shared, but etiquette for large changes may include inline commenting/questions.  Suggested format:
-ex: 
-* 9/29 @jeremy: @isaac is this a good way to manage discussions?
-  * 9/29: @jeremy: @isaac to clarify, we want to get a conversation going, if we can.
-
 The Problem
 ===========
-
-The future of healthcare will see new applications that serve specific use cases.  Some of these focused applications will eventually be subsumed into EMR or other large-scale applications, or EMRs might follow other industries to a broad set of micro-services and applications.  No matter how how it goes, there is and will be a rising need for integration of small applications into provider work.  
+Integration of best of breed applications into a clinician's workflow is an important problem.
 
 This can be seen in Radiology where worklist applications, once embedded in PACS, have been marketed independently to separate the problems of workflow from the problems of image storage and display.
 
