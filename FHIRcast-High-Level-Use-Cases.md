@@ -11,7 +11,7 @@ For many production use-cases, the core integration concepts include user and pa
 Safety through Patient Context Synchronization
 ----------------------------------------------
 
-Dr. Jones, a radiologist, is using a new PACS system with integration to reporting and EHR. Dr. Jones is looking at a case for Janet. Dr. Jones gets a phone call from the ER and starts looking at Samuel images, while reporting and EMR still have Janet open. This presents a number of critical problems, the first being safety. When Dr. Jones discusses the case with the ER physician, does she realize he may have been looking at information for his previous patient?
+Dr. Jones, a radiologist, is using a new PACS system with integration to reporting and EHR.  Dr. Jones is looking at a case for Janet.  Dr. Jones gets a phone call from the ER and starts looking at Samuel's images, while reporting and EMR still have Janet open. This presents a number of critical problems, the first being safety.  When Dr. Jones discusses the case with the ER physician, does Dr. Jones realize she may have been looking at information for her previous patient?
 
 The first core problem of context synchronization can be summarized as a user story:
  
