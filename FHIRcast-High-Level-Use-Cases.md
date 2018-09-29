@@ -34,10 +34,12 @@ Story: **As a physician, I would like to login to one system, to prove my identi
 
 Single sign-on is a basic, widely supported improvement in any user's workflow across multiple applications. Users with multiple accounts and especially, additional credentials, decreases security. 
 
-Work Context Synchronization
+Synchronization beyond Patient 
 ----------------------------
 
-In modern healthcare, systems share work at a deeper level than patient synchronization.  Synchronization of work is important for efficiency, which is ultimately a core bottleneck in providing better care to patients.  Providing physicians with information relevant to their work context allows them to spend more time thinking about the patient and less time looking for information.
+[] Stories: 
+
+Many systems share context in addition to a given patient. For example, some integrations may synchronize on encounter or imaging study ([]add color here). Providing clinicians with information relevant to their workflow allows them to spend more time thinking about the patient and less time looking for information.
 
 ### Order (Accession) Context
 
