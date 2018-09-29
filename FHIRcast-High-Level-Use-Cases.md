@@ -11,18 +11,21 @@ For many production use-cases, the core integration concepts include user and pa
 Safety through Patient Context Synchronization
 ----------------------------------------------
 
-Dr. Jones, a radiologist, is using a new PACS system with integration to reporting and EHR.  Dr. Jones is looking at a case for Janet.  Dr. Jones gets a phone call from the ER and starts looking at Samuel's images, while reporting and EMR still have Janet open. This presents a number of critical problems, the first being safety.  When Dr. Jones discusses the case with the ER physician, does Dr. Jones realize she may have been looking at information for her previous patient?
-
 The first core problem of context synchronization can be summarized as a user story:
  
-**As a physician, I would like all the applications I am using to show me information for only one patient at a time, so I don't accidentally use information about one patient to diagnose/treat another leading to mistreatment and a preventable bad outcome.**
+Story: **As a physician, I would like all the applications I am using to show me information for only one patient at a time, so I don't accidentally use information about one patient to diagnose/treat another leading to mistreatment and a preventable bad outcome.**
+
+Dr. Jones, a radiologist, is using a new PACS system with integration to reporting and EHR.  Dr. Jones is looking at a case for Janet.  Dr. Jones gets a phone call from the ER and starts looking at Samuel's images, while reporting and EMR still have Janet open. This presents a number of critical problems, the first being safety.  When Dr. Jones discusses the case with the ER physician, does Dr. Jones realize she may have been looking at information for her previous patient?
+
 
 Efficiency through shared identity and work contexts
 ----------------------------------------------------
 
-After the core issue of safety, the second core problem of context synchronization is efficiency.  Often people talk about 'fewer clicks.'  *When we value fewer clicks, we should not be thinking about about the time it takes to click a button.  It's about cognitive load, mindshare, and defocused thinking.  Looking for buttons on a screen distracts from the physician's or provider's core problem, which is understanding the patient's condition, deciding on treatment, executing treatment, and communication with the patient.*
+Story: **As a physician, I would like all the applications I am using to *automatically and intuitively* show me only information about what I'm working on. I don't want to change the context in each application I am using.**
 
-**As a physician, I would like all the applications I am using to *automatically and intuitively* show me information for only one patient at a time, so I don't have to change the patient in each application I am using.**
+After the core issue of safety, the second core problem of context synchronization is efficiency.  Achieving "few clicks" is really about lessening cognitive load, mindshare, and defocused thinking.  Looking for buttons on a screen distracts from the provider's core problem, which is understanding the patient's condition, deciding on treatment, caring, and communicating with the patient.*
+
+
 
 User Context, Single Sign On, Authorization
 -------------------------------------------
