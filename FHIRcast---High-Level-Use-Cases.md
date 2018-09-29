@@ -2,7 +2,7 @@ This Document
 =============
 
 ### Intent
-This document is a high level description of the problems FHIRcast may solve.
+This document is a high level description of the use cases FHIRcast may solve.
 * *9/29 @jeremy.richardson: may should become will.  @isaac.vetter: I was trying to make this less direct.* 
 
 ### Use
