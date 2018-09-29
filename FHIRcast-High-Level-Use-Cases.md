@@ -27,10 +27,12 @@ After the core issue of safety, the second core problem of context synchronizati
 
 
 
-User Context, Single Sign On, Authorization
+User Context, Single Sign-On, Authorization
 -------------------------------------------
 
-**As a physician, I would like to login to one system, to prove my identity and then have all other systems use that identity to allow me access to information so I don't need to remember logins for multiple applications (I may have 10 or more).**
+Story: **As a physician, I would like to login to one system, to prove my identity and then have all other systems use that identity to allow me access to information so I don't need to remember logins for multiple applications.**
+
+Single sign-on is a basic, widely supported improvement in any user's workflow across multiple applications. Users with multiple accounts and especially, additional credentials, decreases security. 
 
 Work Context Synchronization
 ----------------------------
