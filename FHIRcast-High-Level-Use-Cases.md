@@ -1,9 +1,9 @@
-This Document
+Fhircast Use cases
 =============
 
 ### Intent
 This document is a high level description of the use cases FHIRcast may solve.
-* *9/29 @jeremy.richardson: may should become will.  @isaac.vetter: I was trying to make this less direct.* 
+
 
 ### Use
 Authorship is shared, but etiquette for large changes may include inline commenting/questions.  Suggested format:
