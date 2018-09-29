@@ -2,7 +2,7 @@ Fhircast Use cases
 =============
 
 ### Intent
-This document is a high level description of the use cases FHIRcast may solve.
+This document is a description of the use cases FHIRcast should solve.
 
 
 ### Use
