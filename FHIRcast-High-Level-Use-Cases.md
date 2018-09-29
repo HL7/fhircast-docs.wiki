@@ -4,15 +4,9 @@ Fhircast Use cases
 ### Intent
 This document is a description of the use cases FHIRcast should solve.
 
-The Problem
-===========
-Integration of best of breed applications into a clinician's workflow is an important problem.
+Integration of specialized applications into a clinician's workflow is important. Maintaining context between multiple systems or applications used by a clinician decreases mistakes.
 
-This can be seen in Radiology where worklist applications, once embedded in PACS, have been marketed independently to separate the problems of workflow from the problems of image storage and display.
-
-While FHIR is intended to solve some of the back-end interoperability challenges, FHIRcast will solve the issues on the front-end, at the point of diagnosis and care.
-
-Provider context, in particular, patient context, provider identity context, and work contexts, are the core integration concept for front-end integration. 
+For many production use-cases, the core integration concepts include user and patient context.
 
 Safety through Patient Context Synchronization
 ----------------------------------------------
