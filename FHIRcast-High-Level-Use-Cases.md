@@ -1,4 +1,4 @@
-Fhircast Use cases
+FHIRcast Use cases
 =============
 
 ### Intent
