@@ -25,4 +25,6 @@ Sept, 2018 WGM | FHIRcast FHIR Connectathon track | http://wiki.hl7.org/index.ph
 Sept, 2018 WGM | II votes to ballot FHIRcast in Jan, 2019, if possible| https://confluence.hl7.org/display/IMIN/2018-10+WGM
 Dec, 2018 Security call | Review FHIRcast specification |
 Jan, 2019 WGM | FHIRcast FHIR Connectathon track | http://wiki.hl7.org/index.php?title=201901_FHIRcast
+Jan, 2019 WGM | FHIRcast project Security WG review |
+Jan, 2019 WGM | FHIRcast project Security CDS Report |
 Jan, 2019 WGM | FHIRcast project status, Connectathon report-out, plan for May, 2019 ballot | https://confluence.hl7.org/display/IMIN/2019-01+WGM
