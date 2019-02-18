@@ -23,8 +23,9 @@ Nov 20th, 2018 II WG call | Update on FHIRcast / sponsorship | https://confluenc
 Nov, 2017 Amsterdam FHIR Dev Days | FHIRcast opensource sandbox tutorial | 
 Sept, 2018 WGM | FHIRcast FHIR Connectathon track | http://wiki.hl7.org/index.php?title=201809_FHIRcast
 Sept, 2018 WGM | II votes to ballot FHIRcast in Jan, 2019, if possible| https://confluence.hl7.org/display/IMIN/2018-10+WGM
-Dec, 2018 Security call | Review FHIRcast specification |
+Dec, 2018 Security call | Review FHIRcast specification | http://wiki.hl7.org/index.php?title=December_11,_2018_Security_Conference_Call
 Jan, 2019 WGM | FHIRcast FHIR Connectathon track | http://wiki.hl7.org/index.php?title=201901_FHIRcast
-Jan, 2019 WGM | FHIRcast project Security WG review |
-Jan, 2019 WGM | FHIRcast project Security CDS Report |
+Jan, 2019 WGM | FHIRcast project Security WG review | https://confluence.hl7.org/pages/viewpage.action?pageId=39159947
+Jan, 2019 WGM | FHIRcast project CDS Report | http://wiki.hl7.org/index.php?title=CDS_WG_Agenda_2019-01
+Jan, 2019 WGM | FHIRcast project FHIR-I Report | 
 Jan, 2019 WGM | FHIRcast project status, Connectathon report-out, plan for May, 2019 ballot | https://confluence.hl7.org/display/IMIN/2019-01+WGM
