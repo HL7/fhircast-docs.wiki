@@ -73,6 +73,7 @@ hub.mode=subscribe&hub.topic=https://hub.example.com/7jaa86kgdudewiaq0wtu&hub.se
 2. Hub responds with websocket connection URL:
 ```
 202 Accepted
+
 wss://hub.example.com/ee30d3b9-1558-464f-a299-cbad6f8135de
 
 ```
@@ -98,8 +99,11 @@ wss://hub.example.com/ee30d3b9-1558-464f-a299-cbad6f8135de
 ```
 {
    "headers":{
-      "status":"ACCEPTED",
-      "statusCode":"202"
+      "status":"Success",
+      "statusCode":"200"
+   }
+  "body":{
+      "hub.challenge":"meu3we944ix80ox"
    }
 }
 ```
