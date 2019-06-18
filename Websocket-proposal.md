@@ -10,7 +10,7 @@ The client can be any application that will authenticate, subscribe to a topic, 
 The hub will send notifications to websocket clients in raw json format, conforming to FHIR specifications. Because the communication is done over "WSS" as opposed to HTTPS, there is no HTTP headers built in to the messages. For this reason, the json object will provide sub-objects of "header" and "body"
 as defined by:
 1) Headers: will contain any valid HTTP headers
-2) Body: will contain the standard FHIR resource
+2) Body: will contain the standard FHIRcast json payload, including any FHIR resources
 3) All websocket clients MUST respond with an acknowledgement response. The Header will contain a status and status code. A body section is provided here, but there is not response data currently needed.
 
 _Example JSON message for notification event_
