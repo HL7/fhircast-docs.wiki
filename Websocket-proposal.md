@@ -73,7 +73,8 @@ hub.mode=subscribe&hub.topic=https://hub.example.com/7jaa86kgdudewiaq0wtu&hub.se
 2. Hub responds with websocket connection URL:
 ```
 202 Accepted
-wss://hub.example.com/7jaa86kgdudewiaq0wtu_1A3DF21C14514DC58B593F824D3A7ED7
+wss://hub.example.com/ee30d3b9-1558-464f-a299-cbad6f8135de
+
 ```
 3. Client attempts to connect using the URL received above
 
