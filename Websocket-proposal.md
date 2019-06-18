@@ -149,6 +149,15 @@ wss://hub.example.com/7jaa86kgdudewiaq0wtu_1A3DF21C14514DC58B593F824D3A7ED7
    }
 }
 ```
+2. The Client sends the acknowledgement JSON (success)
+
+{
+   "headers":{
+      "status":"ACCEPTED",
+      "statusCode":"202"
+   }
+}
+
 ## Client unsubscribes via rest
 ```
 POST https://hub.example.com Host: hub.example.com
