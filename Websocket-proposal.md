@@ -7,40 +7,13 @@ The proposed specification will adhere to the current FHIRCast specification in 
 The client can be any application that will authenticate, subscribe to a topic, send context changes, and receive context changes via Websockets using the "FHIRCast Hub" as described in this proposal.
 
 ## WebSocket JSON Format
-The hub will send notifications to websocket clients in raw json format, conforming to FHIR specifications. Because the communication is done over "WSS" as opposed to HTTPS, there is no HTTP headers built in to the messages. For this reason, the json object will provide sub-objects of "header" and "body"
-as defined by:
-1) Headers: will contain any valid HTTP headers
-2) Body: will contain the standard FHIRcast json payload, including any FHIR resources
-3) All websocket clients MUST respond with an acknowledgement response. The Header will contain a status and status code. A body section is provided here, but there is not response data currently needed.
+The hub will send notifications to websocket clients in raw json format, conforming to FHIRcast specification. Because the communication is done over "WSS" as opposed to HTTPS, there are no HTTP headers present on the messages. The subscribing client only authenticates to the hub during RESTful creation of the subscription. 
 
-_Example JSON message for notification event_
-```
-{
-   "body":{
-      "timestamp":"yyyy-mm-ddThh:mm:ss.sss",
-      "id":"kj8h86kgdudewiaq3fds",
-      "event":{
-         "hub.topic":"7jaa86kgdudewiaq0wtu",
-         "hub.event":"open-imaging-study",
-         "context":<array of FHIR Resources>
-      }
-   }
-}
-```
-_Websocket acknowledgement_
-```
-{
-   "headers":{
-      "status":"ACCEPTED",
-      "statusCode":"202"
-   }
-}
-```
 
 ## Subscribe as WebSocket
 The FHIRCast WebSocket client will subscribe using the standard Subscribe REST method. It will:
 1) Obtain a topic as part of the authentication process
-2) Subscribe to the Hub using the standard REST method. It will specify `"hub.channel.type" : "websocket"`. NOTE: hub.channel.endpoint is not specified since there is no callback with Websockets.
+2) Subscribe to the Hub using the standard REST method, including authenticating with the bearer token. The client will specify `"hub.channel.type" : "websocket"`. NOTE: `hub.channel.endpoint` is not specified since there is no callback with Websockets.
 3) The Hub will return the websocket endpoint to be used by the client.
 4) The client will connect to the endpoint provided in the previous step.
 5) The hub will send the verification intent (see FHIRCast specification for details) over the websocket
@@ -82,7 +55,6 @@ wss://hub.example.com/ee30d3b9-1558-464f-a299-cbad6f8135de
 4. Hub sends the verification intent back over the socket
 ```
 {
-   "body":{
       "timestamp":"2018-01-08T01:40:05.14",
       "id":"wYXDScfKFQyHFEHa",
       "subscription":{
@@ -91,20 +63,13 @@ wss://hub.example.com/ee30d3b9-1558-464f-a299-cbad6f8135de
          "hub.events":"patient-open-chart,patient-close-chart&hub.channel.type=websocket",
          "hub.secret":"shhh-this-is-a-secret"
       }
-   }
 }
 ```
 
 5. The Client sends the acknowledgement JSON (success)
 ```
 {
-   "headers":{
-      "status":"Success",
-      "statusCode":"200"
-   }
-  "body":{
-      "hub.challenge":"meu3we944ix80ox"
-   }
+   "hub.challenge":"meu3we944ix80ox"
 }
 ```
 
@@ -112,7 +77,6 @@ wss://hub.example.com/ee30d3b9-1558-464f-a299-cbad6f8135de
 1. Hub sends notification event to client over established websocket
 ```
 {
-   "body":{
       "timestamp":"2019-02-08T10:40:05.14",
       "id":"ZzdStHqxFQyHFKuY",
       "event":{
@@ -151,18 +115,9 @@ wss://hub.example.com/ee30d3b9-1558-464f-a299-cbad6f8135de
             }
          ]
       }
-   }
 }
 ```
-2. The Client sends the acknowledgement JSON (success)
-```
-{
-   "headers":{
-      "status":"ACCEPTED",
-      "statusCode":"202"
-   }
-}
-```
+
 ## Client unsubscribes via rest
 ```
 POST https://hub.example.com Host: hub.example.com
