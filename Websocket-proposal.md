@@ -128,3 +128,15 @@ hub.mode=unsubscribe&hub.topic=https://hub.example.com/7jaa86kgdudewiaq0wtu&hub.
  &hub.events=patient-open-chart,patient-close-chart&hub.channel.type=websocket
  &hub.channel.endpoint=wss%3A%2F%2Fhub.example.com%2F7jaa86kgdudewiaq0wtu_1A3DF21C14514DC58B593F824D3A7ED7
 ```
+
+## Alternatively, hub unsubscribes client over websockets 
+```
+{
+   "hub.mode": "unsubscribe",
+   "hub.topic":" "https://hub.example.com/7jaa86kgdudewiaq0wtu",
+   "hub.secret": "shhh-this-is-a-secret",
+   "hub.events": "patient-open-chart,patient-close-chart"
+   "hub.channel.type": "websocket",
+   "hub.channel.endpoint": "wss://hub.example.com/ee30d3b9-1558-464f-a299-cbad6f8135de"
+}
+```
