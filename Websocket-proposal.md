@@ -34,7 +34,7 @@ Client authenticates and receives the following data from the authentication ser
 * base Hub URL (also called cast-hub) : https://hub.example.com
 
 ## Subscription Sequence
-1. Client subscribes via rest
+1. Client subscribes via websocket
 ```
 POST https://hub.example.com Host: hub.example.com
 Authorization: Bearer i8hweunweunweofiwweoijewiwe
