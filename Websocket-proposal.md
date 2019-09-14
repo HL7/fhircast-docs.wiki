@@ -140,3 +140,9 @@ hub.mode=unsubscribe&hub.topic=fba7b1e2-53e9-40aa-883a-2af57ab4e2c&hub.secret=sh
    "hub.channel.endpoint": "wss://hub.example.com/ee30d3b9-1558-464f-a299-cbad6f8135de"
 }
 ```
+
+## Outstanding questions
+
+* Is intent verification needed?
+* How should authentication work?
+* Do we have enough implementation experience?
