@@ -13,7 +13,7 @@ The hub will send notifications to websocket clients in raw json format, conform
 ## Subscribe as WebSocket
 The FHIRCast WebSocket client will subscribe using the standard Subscribe REST method. It will:
 1) Obtain a topic as part of the authentication process
-2) Subscribe to the Hub using the standard REST method, including authenticating with the bearer token. The client will specify `"hub.channel.type" : "websocket"`. NOTE: `hub.channel.endpoint` is not specified since there is no callback with Websockets.
+2) Subscribe to the Hub using the standard REST method, including authenticating with the bearer token (if using OAuth 2.0). The client will specify `"hub.channel.type" : "websocket"`. NOTE: `hub.channel.endpoint` is not specified since there is no callback with Websockets.
 3) The Hub will return the websocket endpoint to be used by the client.
 4) The client will connect to the endpoint provided in the previous step.
 5) The hub will send the verification intent (see FHIRCast specification for details) over the websocket
@@ -29,7 +29,7 @@ The FHIRCast WebSocket client will subscribe using the standard Subscribe REST m
 ## Authentication
 Client authenticates and receives the following data from the authentication server. **Authentication details are to be documented in subsequent HL7 /FHIRCast documentation. //TODO **
 
-* topic : 7jaa86kgdudewiaq0wtu
+* topic : fba7b1e2-53e9-40aa-883a-2af57ab4e2c
 * access token : i8hweunweunweofiwweoijewiwe
 * base Hub URL (also called cast-hub) : https://hub.example.com
 
@@ -40,8 +40,8 @@ POST https://hub.example.com Host: hub.example.com
 Authorization: Bearer i8hweunweunweofiwweoijewiwe
 Content-Type: application/x-www-form-urlencoded
 
-hub.mode=subscribe&hub.topic=https://hub.example.com/7jaa86kgdudewiaq0wtu&hub.secret=shhh-this-is-a-secret
- &hub.events=patient-open-chart,patient-close-chart&hub.channel.type=websocket
+hub.mode=subscribe&hub.topic=fba7b1e2-53e9-40aa-883a-2af57ab4e2c&hub.secret=shhh-this-is-a-secret
+ &hub.events=patient-open,patient-close&hub.channel.type=websocket
 ```
 2. Hub responds with websocket connection URL:
 ```
@@ -59,8 +59,8 @@ wss://hub.example.com/ee30d3b9-1558-464f-a299-cbad6f8135de
       "id":"wYXDScfKFQyHFEHa",
       "subscription":{
          "hub.mode":"subscribe",
-         "hub.topic":"https://hub.example.com/7jaa86kgdudewiaq0wtu",
-         "hub.events":"patient-open-chart,patient-close-chart&hub.channel.type=websocket",
+         "hub.topic":"fba7b1e2-53e9-40aa-883a-2af57ab4e2c",
+         "hub.events":"patient-open,patient-close",
          "hub.secret":"shhh-this-is-a-secret"
       }
 }
@@ -80,8 +80,8 @@ wss://hub.example.com/ee30d3b9-1558-464f-a299-cbad6f8135de
       "timestamp":"2019-02-08T10:40:05.14",
       "id":"ZzdStHqxFQyHFKuY",
       "event":{
-         "hub.topic":" hub.example.com/7jaa86kgdudewiaq0wtu",
-         "hub.event":"open-imaging-study",
+         "hub.topic":" fba7b1e2-53e9-40aa-883a-2af57ab4e2c",
+         "hub.event":"imagingstudy-open",
          "context":[
             {
                "key":"patient",
@@ -124,8 +124,8 @@ POST https://hub.example.com Host: hub.example.com
 Authorization: Bearer i8hweunweunweofiwweoijewiwe
 Content-Type: application/x-www-form-urlencoded
 
-hub.mode=unsubscribe&hub.topic=https://hub.example.com/7jaa86kgdudewiaq0wtu&hub.secret=shhh-this-is-a-secret
- &hub.events=patient-open-chart,patient-close-chart&hub.channel.type=websocket
+hub.mode=unsubscribe&hub.topic=fba7b1e2-53e9-40aa-883a-2af57ab4e2c&hub.secret=shhh-this-is-a-secret
+ &hub.events=patient-open,patient-close&hub.channel.type=websocket
  &hub.channel.endpoint=wss%3A%2F%2Fhub.example.com%2F7jaa86kgdudewiaq0wtu_1A3DF21C14514DC58B593F824D3A7ED7
 ```
 
@@ -133,9 +133,9 @@ hub.mode=unsubscribe&hub.topic=https://hub.example.com/7jaa86kgdudewiaq0wtu&hub.
 ```
 {
    "hub.mode": "unsubscribe",
-   "hub.topic":" "https://hub.example.com/7jaa86kgdudewiaq0wtu",
+   "hub.topic":" "fba7b1e2-53e9-40aa-883a-2af57ab4e2c",
    "hub.secret": "shhh-this-is-a-secret",
-   "hub.events": "patient-open-chart,patient-close-chart"
+   "hub.events": "patient-open,patient-close"
    "hub.channel.type": "websocket",
    "hub.channel.endpoint": "wss://hub.example.com/ee30d3b9-1558-464f-a299-cbad6f8135de"
 }
