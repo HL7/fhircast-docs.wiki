@@ -1,23 +1,21 @@
-# FHIRCast Websockets Specification
+# FHIRcast Websockets Specification
 ## Summary
-This document proposes an addition to the [current FHIRCast specification](http://fhircast.org/specification/May2019Ballot/) which will allow FHIRCast client applications (subscribers) to receive event notifications via a websocket connection, as opposed to a REST web service callback.
+This document proposes an addition to the [current FHIRcast specification](http://fhircast.org/specification/STU1/) which will allow FHIRcast client applications (subscribers) to receive event notifications via a websocket connection, as opposed to a REST web service callback.
 
-The proposed specification will adhere to the current FHIRCast specification in all cases, unless otherwise specified. All communication from client to server will conform to WebSub and FHIRCast REST API specifications. Only Hub notifications to the client will be over Websockets.
+The proposed specification will adhere to the current FHIRcast specification in all cases, unless otherwise specified. All communication from client to server will conform to WebSub and FHIRcast REST API specifications. Only Hub notifications to the client will be over Websockets.
 
-The client can be any application that will authenticate, subscribe to a topic, send context changes, and receive context changes via Websockets using the "FHIRCast Hub" as described in this proposal.
+The client can be any application that will authenticate, subscribe to a topic, send context changes, and receive context changes via Websockets using the "FHIRcast Hub" as described in this proposal.
 
 ## WebSocket JSON Format
 The hub will send notifications to websocket clients in raw json format, conforming to FHIRcast specification. Because the communication is done over "WSS" as opposed to HTTPS, there are no HTTP headers present on the messages. The subscribing client only authenticates to the hub during RESTful creation of the subscription. 
 
 
 ## Subscribe as WebSocket
-The FHIRCast WebSocket client will subscribe using the standard Subscribe REST method. It will:
+The FHIRcast WebSocket client will subscribe using the standard Subscribe REST method. It will:
 1) Obtain a topic as part of the authentication process
 2) Subscribe to the Hub using the standard REST method, including authenticating with the bearer token (if using OAuth 2.0). The client will specify `"hub.channel.type" : "websocket"`. NOTE: `hub.channel.endpoint` is not specified since there is no callback with Websockets.
 3) The Hub will return the websocket endpoint to be used by the client.
 4) The client will connect to the endpoint provided in the previous step.
-5) The hub will send the verification intent (see FHIRCast specification for details) over the websocket
-6) The client will reply with an acknowledgement (see previous section example) indicating success or failure of the intent verification.
 
 ## Unsubscribe as WebSocket
 
@@ -50,28 +48,8 @@ hub.mode=subscribe&hub.topic=fba7b1e2-53e9-40aa-883a-2af57ab4e2c&hub.secret=shhh
 wss://hub.example.com/ee30d3b9-1558-464f-a299-cbad6f8135de
 
 ```
-3. Client attempts to connect using the URL received above
+3. Client connects using the URL received above
 
-4. Hub sends the verification intent back over the socket
-```
-{
-      "timestamp":"2018-01-08T01:40:05.14",
-      "id":"wYXDScfKFQyHFEHa",
-      "subscription":{
-         "hub.mode":"subscribe",
-         "hub.topic":"fba7b1e2-53e9-40aa-883a-2af57ab4e2c",
-         "hub.events":"patient-open,patient-close",
-         "hub.secret":"shhh-this-is-a-secret"
-      }
-}
-```
-
-5. The Client sends the acknowledgement JSON (success)
-```
-{
-   "hub.challenge":"meu3we944ix80ox"
-}
-```
 
 ## Websocket Notification Event
 1. Hub sends notification event to client over established websocket
