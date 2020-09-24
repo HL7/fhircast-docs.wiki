@@ -1,4 +1,9 @@
 # FHIRcast Websockets Specification
+This page presents some initial discussions related to websocket support. Websockets are part of the current STU2 proposal. This page should be
+seen a history artifact to explain some of the discussion and not as an explanation of the current specification.
+
+=====================================OLD=========================================================
+
 ## Summary
 This document proposes an addition to the [current FHIRcast specification](http://fhircast.org/specification/STU1/) which will allow FHIRcast client applications (subscribers) to receive event notifications via a websocket connection, as opposed to a REST web service callback.
 
