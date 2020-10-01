@@ -17,13 +17,15 @@ Important considerations are:
 
 The approach taken in this proposal is to reuse the FHIR defined mechanisms for reading, updating, creation and deletion of resources. So all applications retrieve the data from a FHIR repository that is linked in some way to the current login session as is illustrated in the figure below.
 
-image::plantuml/content-component1.png[]
+image::https://user-images.githubusercontent.com/11520802/94823002-9f5cbc80-0403-11eb-8e3b-ddd1ae0b4209.png[]
 
 The figure shows a set of applications whose context is syncrhonized using the subpub API provided by FHIRcast. The FHIRcast hub also hosts a FHIRserver that is used by the applications to read, store, update and delete data using the FHIR restfull interface.
 
 The POST/PUT triggers the event.
 
 This FHIRserver can be an (in memory) instance storing only data exchanged in the topic or the FHIR server used by the hospital. Which choice is made does not impact this specification.
+
+In order to prevent race conditions on updating resources, applications SHOULD (SHALL?) include the "If-Match" header (see https://www.hl7.org/fhir/http.html#concurrency) when making a PUT call that will override an existing resource.
 
 
 == Terminology
@@ -60,13 +62,13 @@ HL7 currently already has an infrastructure for storage, retrieval of FHIR resou
 == Dynamics
 The figure below illustrates how the dynamic behavior of the proposal.
 
-image:plantuml/content-fhircast.png[]
+image::https://user-images.githubusercontent.com/11520802/94823002-9f5cbc80-0403-11eb-8e3b-ddd1ae0b4209.png[]
 
-When a resource is updated or created in the FHIR store, an event is send that the resource has changed. This event is different from a Subscription. The event signals that an Content item within the current Context has changed. 
+When a resource is updated or created in the FHIR store, the FHIR server signals to the hub that data is changed. The hub will then send an change or update event. This event is different from a Subscription. The event signals that an Content item within the current Context has changed. 
 
 A resource is in context when it falls within the container of the anchor resource. This differentiates it from events that can be received using Subscriptions. Applications can use Subscriptions in addition to the FHIRcast mechanism.
 
-#Possibly special SubscriptionTopic's can be defined instead#
+#Possibly special SubscriptionTopic's can be defined instead To Be Discussed#
 
 
 == Event types
@@ -79,6 +81,9 @@ The specification defines the following event types:
 
 == [resourcetype]-change
 These events are send when a resource in the container of the resource in scope is changed. When the context is changed, and there are any open resoruces in the new container, an [resourcetype]-change event is send with the current context. The event contains all change events in the container that occured since the user logged-in.
+
+#Replace with Bundle with references as specified in the R5 Subscription update (http://build.fhir.org/branches/argonaut-subscription/subscription.html#payloads). Include version specific references as a recommendation#
+
 
 Events of this type will have the following context elements:
 
@@ -94,7 +99,6 @@ Events of this type will have the following context elements:
 2. The references in the target field SHOULD be version specific.
 3. The activity field SHALL contain one entry from "http://terminology.hl7.org/CodeSystem/v3-DataOperation".
 
-#Alternatively the id-only subscription-notification Bundle from the R5 Subscription update can be used instead of Provenances (http://build.fhir.org/branches/argonaut-subscription/subscription.html#payloads)#
 
 An example of a context change event is depicted below.
 
@@ -215,9 +219,9 @@ The bundle field will be populated with a FHIR transaction Bundle.
 === Storage approach
 The main goal is to store content in context and to signal applications when this content is changed.   
 
-Options include: Send all information everytime, store centrally, store in FHIR server
+Options include: Send all information every time, store centrally, store in FHIR server
 
-Send all information everytime - can become very large messgaes, especially when Media are involved.
+Send all information every time - can become very large messages, especially when Media are involved.
 
 Store in central server - this an be done but should not be mandated.
 
@@ -228,12 +232,12 @@ Subscriptions are to be used for one-to-one events
 *Decision:* Store the data in a topic related FHIR server, meaning that all content is accessible through this endpoint.
 
 === Container
-Prevent all information shared everytime, login session may be open for a long time, aggregating a lot of data. Smaller containers are required. Container based events are needed. Containers are scoped to the currently selected resource of the type.
+Prevent all information shared every time, login session may be open for a long time, aggregating a lot of data. Smaller containers are required. Container based events are needed. Containers are scoped to the currently selected resource of the type.
 
 *Decision:* Send events in container related events.
 
 === Bundles or references
-Specify both events, the hub desides which one to support.
+Specify both events, the hub decides which one to support.
 
 === Reference event format
 Different options:
@@ -252,7 +256,7 @@ Another option would be a batch Bundle where each bundle entry contains the requ
 
 Composition does not allow storage of the operation, just what resources have been touched.
 
-Provenance is promissing as the purpose states: '_The Provenance resource corresponds to a single activity that identifies a set of resources (target) generated by the activity._'. Which corresponds to the purpose at hand; a list of resources that have been generated in activity (context).
+Provenance is promising as the purpose states: '_The Provenance resource corresponds to a single activity that identifies a set of resources (target) generated by the activity._'. Which corresponds to the purpose at hand; a list of resources that have been generated in activity (context).
 
 The other alternative would be to code the changes directly in the context, as a set of repeating references direct.
 
@@ -278,3 +282,7 @@ Does this also apply to change event? Consistency would be to do the same.
 
 *Decision:* Include those resources in the change events that were changed after the login.
 
+=== Prevent race conditions on updating resources
+When two applications change the resource at the same time, the update of one of the applications maybe overridden by the second. In FHIR this can be prevented by using the mechanism defined in the "Managing Resource Contention" (https://www.hl7.org/fhir/http.html#concurrency) section in FHIR.
+
+This behavior should be recommended for FHIRcast.
