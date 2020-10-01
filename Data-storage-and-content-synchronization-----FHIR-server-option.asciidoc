@@ -21,6 +21,8 @@ image::plantuml/content-component1.png[]
 
 The figure shows a set of applications whose context is syncrhonized using the subpub API provided by FHIRcast. The FHIRcast hub also hosts a FHIRserver that is used by the applications to read, store, update and delete data using the FHIR restfull interface.
 
+The POST/PUT triggers the event.
+
 This FHIRserver can be an (in memory) instance storing only data exchanged in the topic or the FHIR server used by the hospital. Which choice is made does not impact this specification.
 
 
@@ -30,17 +32,23 @@ This section introduces some import concepts used in the sections below.
 === Context vs Content
 The two main concepts related to content storage are:
 
-- Context -> what the user is working on
+- Context -> what the user is working on (Patient, Encounter, ImagingStudy, DiagnisticReport, ...)
 - Content -> what is resources are generated/updated related to the context (container)
 
-=== Storage & containers
-Content is related to a a containr. A container is defined as:
+=== Storage Containers
+Content is related to a a container. A container is defined as:
 
 - those events linked to a “anchor” resource type, e.g. Patient, Encounter, ImagingStudy, DiagnosticReport.
 
 The resource in scope is defined as:
 
 - the currently open resource of the type.
+
+A resource is in the container if:
+
+- it is the resource in scope
+- referred to from the resource in scope
+- refers to the resource in scope
 
 == Elaborations
 Aspects/elaborations that were important when making the design were:
@@ -58,7 +66,7 @@ When a resource is updated or created in the FHIR store, an event is send that t
 
 A resource is in context when it falls within the container of the anchor resource. This differentiates it from events that can be received using Subscriptions. Applications can use Subscriptions in addition to the FHIRcast mechanism.
 
-#Possibly the special SubscriptionTopic's can be defined instead#
+#Possibly special SubscriptionTopic's can be defined instead#
 
 
 == Event types
